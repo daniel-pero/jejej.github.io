@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CatStore - Carrito</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- MENU PRINCIPAL -->
+    <header>
+        <nav class="menu">
+
+            <h1>🐱 CatStore</h1>
+
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="tienda.html">Tienda</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="carrito.html">🛒 (<span id="contador-carrito">0</span>)</a></li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- TITULO DEL CARRITO -->
+    <section class="titulo-tienda">
+
+        <h2>Mi Carrito 🛒</h2>
+
+        <p>Revisa tu producto y completa tus datos de envío y pago.</p>
+
+    </section>
+
+
+    <section class="carrito">
+
+        <!-- PRODUCTO SELECCIONADO -->
+        <h2>Tu producto seleccionado</h2>
+
+        <div class="producto-carrito" id="producto-carrito" style="display: none;">
+
+            <img id="imagen-producto" alt="Producto seleccionado">
+
+            <div class="datos-producto">
+
+                <h3 id="nombre-producto"></h3>
+
+                <p id="precio-producto"></p>
+
+                <label class="cantidad">
+                    Cantidad:
+                    <select id="cantidad">
+                        <option value="1">1</option>
+                        <option value="2">2</option>
+                        <option value="3">3</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                    </select>
+                </label>
+
+            </div>
+
+        </div>
+
+        <p id="mensaje-vacio">
+            Tu carrito está vacío. ¡Visita nuestra tienda! 🐱
+        </p>
+
+
+        <!-- FORMULARIO DE ENVIO Y PAGO -->
+        <form id="formulario-compra" class="checkout" style="display: none;" novalidate>
+
+            <!-- ENVIO -->
+            <fieldset>
+                <legend>📦 Datos de envío</legend>
+
+                <div class="campo">
+                    <label for="nombre-cliente">Nombre completo</label>
+                    <input type="text" id="nombre-cliente" autocomplete="name" required minlength="3">
+                    <small class="error"></small>
+                </div>
+
+                <div class="fila">
+                    <div class="campo">
+                        <label for="telefono">Teléfono (10 dígitos)</label>
+                        <input type="tel" id="telefono" autocomplete="tel" inputmode="numeric" maxlength="10" required>
+                        <small class="error"></small>
+                    </div>
+                    <div class="campo">
+                        <label for="correo">Correo electrónico</label>
+                        <input type="email" id="correo" autocomplete="email" required>
+                        <small class="error"></small>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="calle">Calle y número</label>
+                    <input type="text" id="calle" autocomplete="address-line1" required>
+                    <small class="error"></small>
+                </div>
+
+                <div class="fila">
+                    <div class="campo">
+                        <label for="colonia">Colonia</label>
+                        <input type="text" id="colonia" autocomplete="address-line2" required>
+                        <small class="error"></small>
+                    </div>
+                    <div class="campo">
+                        <label for="cp">Código postal</label>
+                        <input type="text" id="cp" autocomplete="postal-code" inputmode="numeric" maxlength="5" required>
+                        <small class="error"></small>
+                    </div>
+                </div>
+
+                <div class="fila">
+                    <div class="campo">
+                        <label for="ciudad">Ciudad</label>
+                        <input type="text" id="ciudad" autocomplete="address-level2" required>
+                        <small class="error"></small>
+                    </div>
+                    <div class="campo">
+                        <label for="estado">Estado</label>
+                        <select id="estado" autocomplete="address-level1" required>
+                            <option value="">Selecciona…</option>
+                            <option>Aguascalientes</option><option>Baja California</option>
+                            <option>Baja California Sur</option><option>Campeche</option>
+                            <option>Chiapas</option><option>Chihuahua</option>
+                            <option>Ciudad de México</option><option>Coahuila</option>
+                            <option>Colima</option><option>Durango</option>
+                            <option>Estado de México</option><option>Guanajuato</option>
+                            <option>Guerrero</option><option>Hidalgo</option>
+                            <option>Jalisco</option><option>Michoacán</option>
+                            <option>Morelos</option><option>Nayarit</option>
+                            <option>Nuevo León</option><option>Oaxaca</option>
+                            <option>Puebla</option><option>Querétaro</option>
+                            <option>Quintana Roo</option><option>San Luis Potosí</option>
+                            <option>Sinaloa</option><option>Sonora</option>
+                            <option>Tabasco</option><option>Tamaulipas</option>
+                            <option>Tlaxcala</option><option>Veracruz</option>
+                            <option>Yucatán</option><option>Zacatecas</option>
+                        </select>
+                        <small class="error"></small>
+                    </div>
+                </div>
+
+                <div class="campo">
+                    <label for="referencias">Referencias de entrega (opcional)</label>
+                    <textarea id="referencias" rows="2" maxlength="200"></textarea>
+                </div>
+            </fieldset>
+
+
+            <!-- PAGO -->
+            <fieldset>
+                <legend>💳PAGO</legend>
+
+
+                <div id="pago-tarjeta">
+
+                    <div class="campo">
+                        <label for="titular">Nombre del titular</label>
+                        <input type="text" id="titular" autocomplete="cc-name">
+                        <small class="error"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="tarjeta">Número de tarjeta</label>
+                        <input type="text" id="tarjeta" autocomplete="cc-number" inputmode="numeric"
+                               maxlength="19" placeholder="0000 0000 0000 0000">
+                        <small class="error"></small>
+                    </div>
+
+                    <div class="fila">
+                        <div class="campo">
+                            <label for="vencimiento">Vencimiento (MM/AA)</label>
+                            <input type="text" id="vencimiento" autocomplete="cc-exp" inputmode="numeric"
+                                   maxlength="5" placeholder="MM/AA">
+                            <small class="error"></small>
+                        </div>
+                        <div class="campo">
+                            <label for="cvv">CVV</label>
+                            <input type="password" id="cvv" autocomplete="cc-csc" inputmode="numeric" maxlength="4">
+                            <small class="error"></small>
+                        </div>
+                    </div>
+
+                </div>
+
+                <p id="pago-transferencia" class="nota-pago" style="display: none;">
+                    Al confirmar te enviaremos por correo los datos para realizar tu transferencia.
+                    Tu pedido se enviará cuando se confirme el pago.
+                </p>
+
+                <p id="pago-efectivo" class="nota-pago" style="display: none;">
+                    Pagarás en efectivo al recibir tu pedido. Ten el monto exacto a la mano.
+                </p>
+            </fieldset>
+
+
+            <!-- RESUMEN -->
+            <div class="resumen">
+                <h3>Resumen del pedido</h3>
+                <p><span>Subtotal</span> <span id="res-subtotal"></span></p>
+
+                <p class="total"><span>Total</span> <span id="res-total"></span></p>
+
+            </div>
+
+            <button type="submit" class="boton-pagar">Confirmar y pagar</button>
+
+        </form>
+
+
+        <!-- CONFIRMACION -->
+        <div id="confirmacion" class="confirmacion" style="display: none;">
+            <h3>¡Gracias por tu compra! 🐱</h3>
+            <p id="conf-texto"></p>
+            <a href="index.html" class="boton">Volver al inicio</a>
+        </div>
+
+
+        <a href="tienda.html" class="boton" id="seguir-comprando">Seguir comprando</a>
+
+    </section>
+
+
+    <!-- PIE DE PAGINA -->
+    <footer>
+
+        <h2>🐾 CatStore</h2>
+
+        <p>Todo para consentir a tu mejor amigo.</p>
+
+        <p>© 2026 CatStore. Todos los derechos reservados. ♥</p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // CATÁLOGO: precio e imagen salen de aquí, no de la URL.
+        const catalogo = {
+            "Cama Gatuna":        { precio: 499,  imagen: "cama.jpg" },
+            "Peluche para Gato":  { precio: 99,   imagen: "peluche.jpg" },
+            "Árbol para Gatos":   { precio: 1299, imagen: "arbol.jpg" },
+            "Collar con Huella":  { precio: 199,  imagen: "collar.jpg" },
+            "Rascador Gatuno":    { precio: 299,  imagen: "rascador.jpg" },
+            "Comedero Doble":     { precio: 179,  imagen: "comedor.jpg" },
+            "Transportadora":     { precio: 599,  imagen: "transportadora.jpg" },
+            "Pelota Interactiva": { precio: 129,  imagen: "pelota.jpg" }
+        };
+
+        const ENVIO_COSTO = 99;
+        const ENVIO_GRATIS_DESDE = 999;
+
+        const $ = (id) => document.getElementById(id);
+        const dinero = (n) => "$" + n.toLocaleString("es-MX") + " MXN";
+
+        // PRODUCTO DESDE LA URL (solo el nombre)
+        const nombre = new URLSearchParams(window.location.search).get("producto");
+        const producto = nombre && Object.prototype.hasOwnProperty.call(catalogo, nombre)
+            ? catalogo[nombre] : null;
+
+        const formulario = $("formulario-compra");
+
+        // ---------- CÁLCULOS ----------
+        function calcular() {
+            const cantidad = Number($("cantidad").value);
+            const subtotal = producto.precio * cantidad;
+            const envio = subtotal >= ENVIO_GRATIS_DESDE ? 0 : ENVIO_COSTO;
+            return { cantidad, subtotal, envio, total: subtotal + envio };
+        }
+
+        function actualizarResumen() {
+            const c = calcular();
+            $("precio-producto").textContent = "Precio: " + dinero(producto.precio);
+            $("res-subtotal").textContent = dinero(c.subtotal);
+            $("res-envio").textContent = c.envio === 0 ? "Gratis" : dinero(c.envio);
+            $("res-total").textContent = dinero(c.total);
+            $("contador-carrito").textContent = c.cantidad;
+        }
+
+        // ---------- MOSTRAR PRODUCTO ----------
+        if (producto) {
+            $("producto-carrito").style.display = "flex";
+            $("mensaje-vacio").style.display = "none";
+            formulario.style.display = "block";
+
+            $("imagen-producto").src = producto.imagen;
+            $("imagen-producto").alt = nombre;
+            $("nombre-producto").textContent = nombre;
+
+            $("cantidad").addEventListener("change", actualizarResumen);
+            actualizarResumen();
+        }
+
+        // ---------- MÉTODO DE PAGO ----------
+        function metodoPago() {
+            return document.querySelector('input[name="pago"]:checked').value;
+        }
+
+        document.querySelectorAll('input[name="pago"]').forEach((r) =>
+            r.addEventListener("change", () => {
+                const m = metodoPago();
+                $("pago-tarjeta").style.display = m === "tarjeta" ? "block" : "none";
+
+            })
+        );
+
+        // ---------- FORMATO AUTOMÁTICO ----------
+        $("telefono").addEventListener("input", (e) =>
+            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 10));
+
+        $("cp").addEventListener("input", (e) =>
+            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 5));
+
+        $("tarjeta").addEventListener("input", (e) => {
+            const d = e.target.value.replace(/\D/g, "").slice(0, 16);
+            e.target.value = d.replace(/(.{4})/g, "$1 ").trim();
+        });
+
+        $("vencimiento").addEventListener("input", (e) => {
+            let d = e.target.value.replace(/\D/g, "").slice(0, 4);
+            if (d.length > 2) d = d.slice(0, 2) + "/" + d.slice(2);
+            e.target.value = d;
+        });
+
+        $("cvv").addEventListener("input", (e) =>
+            e.target.value = e.target.value.replace(/\D/g, "").slice(0, 4));
+
+        // ---------- VALIDACIONES ----------
+        function luhn(numero) {
+            let suma = 0, doble = false;
+            for (let i = numero.length - 1; i >= 0; i--) {
+                let d = Number(numero[i]);
+                if (doble) { d *= 2; if (d > 9) d -= 9; }
+                suma += d;
+                doble = !doble;
+            }
+            return suma % 10 === 0;
+        }
+
+        function fechaValida(texto) {
+            const m = /^(\d{2})\/(\d{2})$/.exec(texto);
+            if (!m) return false;
+            const mes = Number(m[1]), anio = 2000 + Number(m[2]);
+            if (mes < 1 || mes > 12) return false;
+            const hoy = new Date();
+            // Válida hasta el último día del mes de vencimiento
+            return new Date(anio, mes, 0, 23, 59, 59) >= hoy;
+        }
+
+        function marcar(id, mensaje) {
+            const campo = $(id);
+            const error = campo.parentElement.querySelector(".error");
+            error.textContent = mensaje;
+            campo.classList.toggle("invalido", Boolean(mensaje));
+            return !mensaje;
+        }
+
+        function validar() {
+            let ok = true;
+            const v = (id) => $(id).value.trim();
+
+            ok = marcar("nombre-cliente", v("nombre-cliente").length >= 3 ? "" : "Escribe tu nombre completo.") && ok;
+            ok = marcar("telefono", /^\d{10}$/.test(v("telefono")) ? "" : "Debe tener 10 dígitos.") && ok;
+            ok = marcar("correo", /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v("correo")) ? "" : "Correo no válido.") && ok;
+            ok = marcar("calle", v("calle") ? "" : "Escribe tu calle y número.") && ok;
+            ok = marcar("colonia", v("colonia") ? "" : "Escribe tu colonia.") && ok;
+            ok = marcar("cp", /^\d{5}$/.test(v("cp")) ? "" : "Debe tener 5 dígitos.") && ok;
+            ok = marcar("ciudad", v("ciudad") ? "" : "Escribe tu ciudad.") && ok;
+            ok = marcar("estado", v("estado") ? "" : "Selecciona un estado.") && ok;
+
+            if (metodoPago() === "tarjeta") {
+                const num = v("tarjeta").replace(/\s/g, "");
+                ok = marcar("titular", v("titular").length >= 3 ? "" : "Escribe el nombre del titular.") && ok;
+                ok = marcar("tarjeta", /^\d{13,16}$/.test(num) && luhn(num) ? "" : "Número de tarjeta no válido.") && ok;
+                ok = marcar("vencimiento", fechaValida(v("vencimiento")) ? "" : "Fecha no válida o vencida.") && ok;
+                ok = marcar("cvv", /^\d{3,4}$/.test(v("cvv")) ? "" : "CVV no válido.") && ok;
+            }
+
+            return ok;
+        }
+
+        // ---------- CONFIRMAR COMPRA ----------
+        formulario.addEventListener("submit", (e) => {
+            e.preventDefault();
+            if (!producto) return;
+
+            if (!validar()) {
+                const primero = formulario.querySelector(".invalido");
+                if (primero) primero.focus();
+                return;
+            }
+
+            const c = calcular();
+            const pedido = "CS-" + Date.now().toString().slice(-8);
+
+            // Importante: los datos de la tarjeta NO se guardan ni se envían a ningún lado.
+            $("conf-texto").textContent =
+                "Pedido " + pedido + ": " + c.cantidad + " × " + nombre +
+                " por " + dinero(c.total) + ". " +
+                "Lo enviaremos a " + $("calle").value.trim() + ", " +
+                $("colonia").value.trim() + ", " + $("ciudad").value.trim() + ", " +
+                $("estado").value + " (C.P. " + $("cp").value + "). " +
+                "Te escribiremos a " + $("correo").value.trim() + ".";
+
+            formulario.style.display = "none";
+            $("producto-carrito").style.display = "none";
+            $("seguir-comprando").style.display = "none";
+            $("confirmacion").style.display = "block";
+            $("contador-carrito").textContent = "0";
+            window.scrollTo({ top: 0, behavior: "smooth" });
+        });
+
+    </script>
+
+</body>
+</html>
